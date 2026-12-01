@@ -1,0 +1,35 @@
+# Gradle & Android
+.gradle/
+build/
+**/build/
+local.properties
+*.apk
+*.ap_
+*.aab
+*.aar
+
+# Signing & Secrets
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+signing.properties
+keystore.properties
+.env
+.env.*
+
+# Node / Even Hub Link
+node_modules/
+link/node_modules/
+link/dist/
+link/dist-pkg/
+*.ehpk
+
+# Release staging & temporary artifacts
+release-artifacts/
+.tmp/
+*.log
+*.iml
+.idea/
+.DS_Store
