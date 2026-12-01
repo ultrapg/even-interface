@@ -156,4 +156,67 @@ describe('InterfaceBridgeClient end-to-end WebSocket flow', () => {
     await client.dispose()
     await new Promise<void>((resolve) => wss.close(() => resolve()))
   })
+
+  it('stops active hardware and clears reconnect timer on SYSTEM_EXIT, and reconnects on FOREGROUND_ENTER', async () => {
+    const bridge = createBridgeMock()
+    const createdSockets: Array<{ url: string; close: ReturnType<typeof vi.fn>; send: ReturnType<typeof vi.fn>; readyState: number }> = []
+    let client!: InterfaceBridgeClient
+    const runtime = new GlassesRuntime(
+      {
+        onInput: (ev) => client.handleRuntimeInput(ev),
+        onLifecycle: (k, c) => client.handleRuntimeLifecycle(k, c),
+        onDeviceStatus: (s) => client.handleRuntimeDeviceStatus(s),
+        onImu: (x, y, z) => client.handleRuntimeImu(x, y, z),
+        onAudioPcm: (p, g) => client.handleRuntimeAudioPcm(p, g),
+        onMenuClick: (id) => client.handleRuntimeMenuClick(id),
+        onLog: vi.fn(),
+      },
+      async () => bridge,
+    )
+
+    client = new InterfaceBridgeClient(
+      runtime,
+      { endpointUrl: 'ws://127.0.0.1:17420/v1/link', token: 'lifecycle-token', clientId: 'lifecycle-link' },
+      (url) => {
+        const sock: WebSocketLike & { close: ReturnType<typeof vi.fn>; send: ReturnType<typeof vi.fn> } = {
+          readyState: 1,
+          binaryType: 'arraybuffer',
+          onopen: null,
+          onmessage: null,
+          onerror: null,
+          onclose: null,
+          send: vi.fn(),
+          close: vi.fn(),
+        }
+        createdSockets.push({ url, ...sock })
+        return sock
+      },
+    )
+
+    await client.start()
+    expect(createdSockets.length).toBe(1)
+
+    // Enable hardware streams, simulate socket drop + pending reconnect timer, then trigger SYSTEM_EXIT
+    await runtime.setAudioEnabled(true)
+    await runtime.setImuEnabled(true)
+    expect(runtime.isAudioOpen).toBe(true)
+    expect(runtime.isImuOpen).toBe(true)
+
+    ;(client as unknown as { ws: WebSocketLike | null; scheduleReconnect: () => void }).scheduleReconnect()
+    client.handleRuntimeLifecycle('SYSTEM_EXIT', 1)
+
+    expect(client.getSnapshot().micActive).toBe(false)
+    expect(client.getSnapshot().imuActive).toBe(false)
+    await vi.waitFor(() => {
+      expect(bridge.audioControl).toHaveBeenLastCalledWith(false, 'glasses')
+      expect(bridge.imuControl).toHaveBeenLastCalledWith(false, 500)
+    })
+
+    // Simulate returning to foreground while socket is null -> reconnects immediately
+    ;(client as unknown as { ws: WebSocketLike | null }).ws = null
+    client.handleRuntimeLifecycle('FOREGROUND_ENTER')
+    expect(createdSockets.length).toBe(2)
+
+    await client.dispose()
+  })
 })

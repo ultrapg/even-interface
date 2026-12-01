@@ -321,6 +321,21 @@ export class InterfaceBridgeClient {
       reasonCode,
       timestampMs: Date.now(),
     })
+
+    if (kind === 'SYSTEM_EXIT' || kind === 'ABNORMAL_EXIT') {
+      if (this.runtime.isAudioOpen || this.runtime.isImuOpen) {
+        void this.runtime.stopHardwareOnly()
+        this.state.micActive = false
+        this.state.imuActive = false
+      }
+      this.clearReconnectTimer()
+      this.emitSnapshot()
+      return
+    }
+
+    if (kind === 'FOREGROUND_ENTER' && !this.disposed && !this.ws && this.config.token) {
+      this.connectNow()
+    }
   }
 
   handleRuntimeDeviceStatus(status: DeviceStatusModel): void {
@@ -467,7 +482,7 @@ export class InterfaceBridgeClient {
         supportsImu: true,
         simulatorMode: false,
         evenHubSdkVersion: '0.0.16',
-        bridgeVersion: '0.1.0',
+        bridgeVersion: '0.1.1',
       }
       this.sendRawEnvelope({
         v: PROTOCOL_VERSION,

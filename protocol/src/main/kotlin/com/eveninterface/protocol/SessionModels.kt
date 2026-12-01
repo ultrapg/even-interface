@@ -33,7 +33,7 @@ data class AppMetadataModel(
     val packageName: String,
     val displayName: String,
     val sdkVersion: String,
-    val appVersion: String = "0.1.0",
+    val appVersion: String = "0.1.1",
 )
 
 /**

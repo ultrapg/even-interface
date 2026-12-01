@@ -21,7 +21,7 @@ data class BridgeCapabilities(
     val supportsImu: Boolean = true,
     val simulatorMode: Boolean = false,
     val evenHubSdkVersion: String = "0.0.16",
-    val bridgeVersion: String = "0.1.0",
+    val bridgeVersion: String = "0.1.1",
 )
 
 /**

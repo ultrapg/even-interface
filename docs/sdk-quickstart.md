@@ -1,10 +1,10 @@
 # Android SDK Quickstart
 
-Add `:sdk` (or the published Maven artifact `com.eveninterface:interface-sdk:0.1.0`) to your Android app module's `build.gradle.kts`:
+Add `:sdk` (or the published Maven artifact `com.eveninterface:interface-sdk:0.1.1`) to your Android app module's `build.gradle.kts`:
 
 ```kotlin
 dependencies {
-    implementation("com.eveninterface:interface-sdk:0.1.0")
+    implementation("com.eveninterface:interface-sdk:0.1.1")
 }
 ```
 

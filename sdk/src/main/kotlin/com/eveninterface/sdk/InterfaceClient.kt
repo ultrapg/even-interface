@@ -228,7 +228,7 @@ class InterfaceClient(
 
     suspend fun registerApp(
         displayName: String,
-        appVersion: String = "0.1.0",
+        appVersion: String = "0.1.1",
     ): AuthorizationState = withContext(Dispatchers.IO) {
         val svc = requireService()
         val metadata = AppMetadata(

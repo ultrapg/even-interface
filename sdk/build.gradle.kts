@@ -7,7 +7,7 @@ plugins {
 }
 
 group = "com.eveninterface"
-version = "0.1.0"
+version = "0.1.1"
 
 android {
     namespace = "com.eveninterface.sdk"
@@ -75,7 +75,7 @@ afterEvaluate {
                 from(components["release"])
                 groupId = "com.eveninterface"
                 artifactId = "interface-sdk"
-                version = "0.1.0"
+                version = "0.1.1"
                 pom {
                     name.set("Interface SDK")
                     description.set("Public native Android SDK for Even Realities G2 & R1 via Interface Connect.")

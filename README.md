@@ -9,11 +9,24 @@ Users install **Interface Connect** on their Android smartphone and **Interface 
 |---|---|---|---|
 | **Interface Connect** | [`connect/`](connect/) | `com.eveninterface.connect` | Native Android Jetpack Compose app, foreground service, security/permission manager, session router, local WebSocket bridge, and built-in hardware diagnostics |
 | **Interface Link** | [`link/`](link/) | `com.eveninterface.link` (`.ehpk`) | Official Even Hub hardware bridge running in the Even Realities companion WebView |
-| **Interface SDK** | [`sdk/`](sdk/) | `com.eveninterface:interface-sdk:0.1.0` | Public Kotlin + Coroutines/Flow Android library over AIDL/Binder |
-| **Interface Protocol** | [`protocol/`](protocol/) | `com.eveninterface:interface-protocol:0.1.0` | Versioned v1.0 control & binary framing protocol + HMAC-SHA256 auth |
+| **Interface SDK** | [`sdk/`](sdk/) | `com.eveninterface:interface-sdk:0.1.1` | Public Kotlin + Coroutines/Flow Android library over AIDL/Binder |
+| **Interface Protocol** | [`protocol/`](protocol/) | `com.eveninterface:interface-protocol:0.1.1` | Versioned v1.0 control & binary framing protocol + HMAC-SHA256 auth |
 | **Examples** | [`examples/`](examples/) | 4 standalone Android APKs | Hello Display, Interactive Nav, Mic Monitor, Device Monitor |
 
+## Previews
+
+| Glasses Launcher (Connected) | App Display (Text & Image) |
+|---|---|
+| ![Glasses Launcher Connected](store-assets/evenhub/previews/01-glasses-launcher-connected.png) | ![App Display Text and Image](store-assets/evenhub/previews/02-glasses-app-hello-display.png) |
+
+| Interactive List & Contextual Menu | Companion WebView (Loopback Bridge) |
+|---|---|
+| ![Interactive List](store-assets/evenhub/previews/03-glasses-interactive-list.png) | ![Companion WebView Connected](store-assets/evenhub/phone/01-phone-webview-connected.png) |
+
 ## Quick Links
+
+- [GitHub Releases (Signed APKs, EHPK, SDK AAR/Maven)](https://github.com/ultrapg/even-interface/releases)
+- [Privacy Policy](PRIVACY.md)
 
 - [Platform Architecture](docs/architecture.md)
 - [User Installation Guide](docs/installation.md)
@@ -41,7 +54,7 @@ npm ci
 npm run typecheck
 npm test
 npm run build
-evenhub pack app.json dist -o dist-pkg/interface-link.ehpk --sdk-ver 0.0.16
+evenhub pack app.json dist -o dist-pkg/interface-link-0.1.1.ehpk --sdk-ver 0.0.16 --json
 ```
 
 ## License

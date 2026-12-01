@@ -15,7 +15,7 @@ npm run build
 
 ```bash
 mkdir -p dist-pkg
-evenhub pack app.json dist -o dist-pkg/interface-link.ehpk --sdk-ver 0.0.16 --json
+evenhub pack app.json dist -o dist-pkg/interface-link-0.1.1.ehpk --sdk-ver 0.0.16 --json
 ```
 
 3. Verify the generated icon (`link/icon.png`) obeys Even Hub rules (24×24 RGBA PNG, opaque `#F4F4F4` or fully transparent only, raster-aligned 2×2 blocks). Regenerate if needed with `python3 scripts/generate-icon.py`.
@@ -41,7 +41,7 @@ evenhub create link/dist-pkg/interface-link.ehpk \
   --json
 
 # Subsequent versions (after bumping version in link/app.json)
-evenhub upload link/dist-pkg/interface-link.ehpk -m "Release v0.1.0" --json
+evenhub upload link/dist-pkg/interface-link-0.1.1.ehpk -m "Release v0.1.1" --json
 ```
 
 Verify status (must remain Private, **not** Beta or Public):

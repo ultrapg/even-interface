@@ -217,9 +217,34 @@ async function captureUnpairedPhase() {
   }
 }
 
+async function bindCaptureWebSocketServer(preferredPort) {
+  const tryListen = (port) =>
+    new Promise((resolve, reject) => {
+      const server = new WebSocketServer({ host: '127.0.0.1', port })
+      const onError = (err) => {
+        server.off('listening', onListening)
+        reject(err)
+      }
+      const onListening = () => {
+        server.off('error', onError)
+        resolve(server)
+      }
+      server.once('error', onError)
+      server.once('listening', onListening)
+    })
+
+  try {
+    return await tryListen(preferredPort)
+  } catch (err) {
+    if (err && err.code === 'EADDRINUSE') {
+      return await tryListen(0)
+    }
+    throw err
+  }
+}
+
 async function captureConnectedPhases() {
-  const wss = new WebSocketServer({ host: '127.0.0.1', port: 0 })
-  await new Promise((r) => wss.once('listening', r))
+  const wss = await bindCaptureWebSocketServer(17420)
   const wsPort = wss.address().port
 
   let peerWs = null

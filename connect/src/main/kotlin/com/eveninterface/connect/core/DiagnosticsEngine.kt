@@ -104,7 +104,7 @@ data class SanitizedDiagnosticReport(
 class DiagnosticsEngine(
     private val linkManager: LinkSessionManager,
     private val sessionCoordinator: SessionCoordinator,
-    private val appVersion: String = "0.1.0",
+    private val appVersion: String = "0.1.1",
     private val recentLogsProvider: () -> List<String> = { emptyList() },
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)

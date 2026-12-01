@@ -140,7 +140,7 @@ data class AudioPcmFrame(
 }
 
 object InterfaceSdkInfo {
-    const val SDK_VERSION = "0.1.0"
+    const val SDK_VERSION = "0.1.1"
     const val CONNECT_PACKAGE = "com.eveninterface.connect"
     const val CONNECT_ACTION = "com.eveninterface.action.CONNECT_SERVICE"
 }

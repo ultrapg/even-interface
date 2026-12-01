@@ -1,6 +1,6 @@
 # Interface SDK API Reference
 
-Package: `com.eveninterface.sdk` (`com.eveninterface:interface-sdk:0.1.0`)
+Package: `com.eveninterface.sdk` (`com.eveninterface:interface-sdk:0.1.1`)
 
 ## `InterfaceClient`
 
@@ -12,7 +12,7 @@ Constructor: `InterfaceClient(context: Context)`
 - `val authorizationState: StateFlow<AuthorizationState?>` — current approval status and granted/pending permissions.
 - `suspend fun connect(timeoutMs: Long = 5000L): ConnectionStatus` — binds to `com.eveninterface.connect` and checks IPC/protocol compatibility. Throws `ConnectNotInstalledException`, `ConnectIncompatibleException`, or `DisconnectedException`.
 - `fun disconnect()` — closes open sessions and unbinds from the service.
-- `suspend fun registerApp(displayName: String, appVersion: String = "0.1.0"): AuthorizationState`
+- `suspend fun registerApp(displayName: String, appVersion: String = "0.1.1"): AuthorizationState`
 - `suspend fun requestPermissions(permissions: Set<InterfacePermission>): AuthorizationState`
 - `suspend fun getAuthorizationState(): AuthorizationState`
 - `suspend fun openSession(): InterfaceSession` — throws `NotAuthorizedException` until approved by the user in Interface Connect.

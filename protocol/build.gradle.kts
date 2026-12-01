@@ -7,7 +7,7 @@ plugins {
 }
 
 group = "com.eveninterface"
-version = "0.1.0"
+version = "0.1.1"
 
 java {
     sourceCompatibility = JavaVersion.VERSION_11
@@ -34,7 +34,7 @@ publishing {
             from(components["java"])
             groupId = "com.eveninterface"
             artifactId = "interface-protocol"
-            version = "0.1.0"
+            version = "0.1.1"
             pom {
                 name.set("Interface Protocol")
                 description.set("Versioned wire protocol and shared models for Even Realities G2/R1 Interface platform.")
